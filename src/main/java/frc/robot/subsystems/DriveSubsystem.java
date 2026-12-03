@@ -258,10 +258,10 @@ public class DriveSubsystem extends SubsystemBase {
   //Unique from the Drive function
   //Allows wheel motors to run without altering the swerve modules rotational state
   public void runWheelMotors(double speed){
-    m_frontRight.run(speed);
-    m_frontLeft.run(-speed);
-    m_rearRight.run(-speed);
-    m_rearLeft.run(speed);
+    m_frontRight.set(speed);
+    m_frontLeft.set(-speed);
+    m_rearRight.set(-speed);
+    m_rearLeft.set(speed);
   }
 
   public ChassisSpeeds wheeliecool(double x, double y, double rot){
@@ -293,10 +293,10 @@ public class DriveSubsystem extends SubsystemBase {
 
   /** Resets the drive encoders to currently read a position of 0. */
   public void resetEncoders() {
-    m_frontLeft.resetEncoders();
-    m_rearLeft.resetEncoders();
-    m_frontRight.resetEncoders();
-    m_rearRight.resetEncoders();
+    m_frontLeft.resetEncoder();
+    m_rearLeft.resetEncoder();
+    m_frontRight.resetEncoder();
+    m_rearRight.resetEncoder();
   }
 
   /** Zeroes the heading of the robot. */
