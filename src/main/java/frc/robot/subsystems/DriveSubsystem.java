@@ -17,7 +17,6 @@ import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.wpilibj.ADIS16470_IMU;
 import edu.wpi.first.wpilibj.ADIS16470_IMU.IMUAxis;
-import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj.DriverStation;
 import com.pathplanner.lib.auto.AutoBuilder;
@@ -29,9 +28,12 @@ import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import com.pathplanner.lib.controllers.PPLTVController;
 import com.pathplanner.lib.path.PathPlannerPath;
 
+import frc.robot.Constants.DriveConstants;
+import frc.robot.Swerve;
+
 @SuppressWarnings("unused")
 public class DriveSubsystem extends SubsystemBase {
-  // Create MAXSwerveModules
+  // Create Swerves
   public Encoder eFrontRight = new Encoder(0, 1, false, Encoder.EncodingType.k4X); // PLACEHOLDER DIO PINS -- PLEASE CHANGE :P
   public Encoder eFrontLeft = new Encoder(2, 3, false, Encoder.EncodingType.k4X);
   public Encoder eBackRight = new Encoder(4, 5, false, Encoder.EncodingType.k4X);
@@ -39,22 +41,22 @@ public class DriveSubsystem extends SubsystemBase {
 
   public Encoder[] Encoders = {eFrontRight, eFrontLeft, eBackRight, eBackLeft};
 
-  private final MAXSwerveModule m_frontRight = new MAXSwerveModule(
+  private final Swerve m_frontRight = new Swerve(
       DriveConstants.kFrontRightDrivingCanId,
       DriveConstants.kFrontRightTurningCanId,
       DriveConstants.kFrontRightChassisAngularOffset);
 
-  private final MAXSwerveModule m_frontLeft = new MAXSwerveModule(
+  private final Swerve m_frontLeft = new Swerve(
       DriveConstants.kFrontLeftDrivingCanId,
       DriveConstants.kFrontLeftTurningCanId,
       DriveConstants.kFrontLeftChassisAngularOffset);
 
-  private final MAXSwerveModule m_rearLeft = new MAXSwerveModule(
+  private final Swerve m_rearLeft = new Swerve(
       DriveConstants.kRearLeftDrivingCanId,
       DriveConstants.kRearLeftTurningCanId,
       DriveConstants.kBackLeftChassisAngularOffset);
 
-  private final MAXSwerveModule m_rearRight = new MAXSwerveModule(
+  private final Swerve m_rearRight = new Swerve(
       DriveConstants.kRearRightDrivingCanId,
       DriveConstants.kRearRightTurningCanId,
       DriveConstants.kBackRightChassisAngularOffset);
