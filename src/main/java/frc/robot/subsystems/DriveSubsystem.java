@@ -73,7 +73,7 @@ public class DriveSubsystem extends SubsystemBase {
 
 	// Returns the "heading" in degrees, the angle offset of the gyroscope
 	public double getHeading() {
-		return -m_gyro.getAngle(IMUAxis.kZ);
+		return m_gyro.getAngle(IMUAxis.kZ);
 	}
 	
 	@Override
