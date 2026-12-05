@@ -39,6 +39,7 @@ public class Swerve {
         m_turningMotor = new SparkMax(turningCANId, MotorType.kBrushless);
         m_drivingEncoder = m_drivingMotor.getEncoder();
         m_turningEncoder = m_turningMotor.getAbsoluteEncoder();
+
         m_drivingCLC = m_drivingMotor.getClosedLoopController();
         m_turningCLC = m_turningMotor.getClosedLoopController();
         

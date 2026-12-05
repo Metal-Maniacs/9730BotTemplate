@@ -75,11 +75,10 @@ public class RobotContainer {
             // Turning is controlled by the X axis of the right stick.
             new RunCommand(
                 () -> m_robotDrive.drive(
-                    MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
-                    -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
-                    MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
-                    true,
-                    1),
+                    MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadzone),
+                    -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadzone),
+                    MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadzone),
+                    1.0),
                 m_robotDrive));
 
         /*
@@ -106,10 +105,9 @@ public class RobotContainer {
     m_driverController.x().whileTrue(
         new RunCommand(
             () -> m_robotDrive.drive(
-                MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
-                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
-                MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
-                true,
+                MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadzone),
+                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadzone),
+                MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadzone),
                 0.25),
             m_robotDrive)
     );
@@ -117,10 +115,9 @@ public class RobotContainer {
     m_driverController.y().whileTrue(
         new RunCommand(
             () -> m_robotDrive.drive(
-                MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
-                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
-                MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
-                true,
+                MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadzone),
+                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadzone),
+                MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadzone),
                 0.5),
             m_robotDrive)
     );
@@ -128,10 +125,9 @@ public class RobotContainer {
       m_driverController.b().whileTrue(
         new RunCommand(
             () -> m_robotDrive.drive(
-                MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadband),
-                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadband),
-                MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadband),
-                true,
+                MathUtil.applyDeadband(m_driverController.getLeftY(), OIConstants.kDriveDeadzone),
+                -MathUtil.applyDeadband(m_driverController.getLeftX(), OIConstants.kDriveDeadzone),
+                MathUtil.applyDeadband(m_driverController.getRightX(), OIConstants.kDriveDeadzone),
                 0.75),
             m_robotDrive)
     );
